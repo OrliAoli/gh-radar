@@ -42,7 +42,7 @@ Step by step:
 
 | command | what it does |
 |---|---|
-| `scan -- <cmd>` | profiles the app and ranks functions by time and portability |
+| `scan [--] <cmd>` | profiles the app and ranks functions by time and portability |
 | `port [id]` | records real calls and creates a one-function Rust crate with a `TASK.md` |
 | `verify` | builds the port and replays every recorded call against it |
 | `enable` / `disable` | switches the Rust in or out |
@@ -50,7 +50,7 @@ Step by step:
 | `report` | markdown + SVG card for your PR |
 | `status` / `doctor` | where things stand / what's installed |
 
-Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Every command takes `--json`.
+Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Commands with `--json`: scan, port, verify, enable, disable, bench, import, report, status, doctor.
 
 ## Proof, not vibes
 
@@ -76,6 +76,8 @@ Real runs on an i5-10500, Windows 11 (C and C++: a GitHub Actions Linux runner).
 | C mandelbrot | 431ms | **127ms, 3.4×** |
 | Java fuzzy dedupe | 3.50s | **1.18s, 3×** (11× on the function; the rest is JVM startup) |
 | C++ fuzzy dedupe | 3.02s | **1.09s, 2.7×** |
+
+> **Note on reproducing these numbers:** generated ports are multithreaded (they use `available_parallelism`), so whole-app speedups scale with the machine's thread count. The table above is from a 12-thread i5-10500. An independent reproduction of the Python fuzzy dedupe example on a 16-thread i7-11700 (Docker/Linux, Python 3.11, reference port) measured 5.23s → 16ms (337×, median of 5 rounds, A/A noise +2.0%), with all 33 replay cases matching the original.
 
 It ports the outermost loop it can, so the app crosses into Rust once instead of millions of times.
 
@@ -112,6 +114,12 @@ It ranks the app's own methods with simpleperf over adb (debuggable or profileab
 - **Codex**: `codex plugin marketplace add EL4CTEO/fast-anything`
 - **MCP server** (any client): `claude mcp add fast-anything -- fast-anything mcp`
 - **Skill**: [`skills/fast-anything`](skills/fast-anything/SKILL.md) teaches any agent the loop
+
+## Contributors
+
+Everyone who sent a pull request or reported an issue is in [CONTRIBUTORS.md](https://github.com/EL4CTEO/fast-anything/blob/main/CONTRIBUTORS.md).
+
+<a href="https://github.com/EL4CTEO/fast-anything/graphs/contributors"><img src="https://contrib.rocks/image?repo=EL4CTEO/fast-anything" alt="Contributors"></a>
 
 ## Sponsors
 
