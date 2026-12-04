@@ -21,6 +21,8 @@
 Migrate your app to Rust, and check it still behaves the same.
 </p>
 
+<p align="center">🚀 <b>Rust Anything is live on Product Hunt today.</b> If it saved you a rewrite, <a href="https://www.producthunt.com/products/rust-anything?launch=rust-anything">come say hi</a>.</p>
+
 <p align="center">
 <a href="https://trendshift.io/repositories/363468" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/363468/daily?language=Rust" alt="erkamyaman/rust-anything: #1 Rust repository of the day on Trendshift" width="250" height="55"/></a>
 <a href="https://trendshift.io/repositories/363468" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/363468/weekly?language=Rust" alt="erkamyaman/rust-anything: #1 Rust repository of the week on Trendshift" width="250" height="55"/></a>
@@ -98,6 +100,16 @@ rust-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CL
 rust-anything doctor          # checks the runtimes your original needs, with the fix for each
 ```
 
+Or with a package manager (the `.deb` is attached to each [release](https://github.com/erkamyaman/rust-anything/releases/latest); more in [install](docs/install.md#package-managers)):
+
+```sh
+brew install erkamyaman/tap/rust-anything                              # macOS, Linux
+scoop bucket add erkamyaman https://github.com/erkamyaman/scoop-bucket  # Windows
+scoop install erkamyaman/rust-anything
+sudo apt install ./rust-anything_*_amd64.deb                           # Debian, Ubuntu
+nix run github:erkamyaman/rust-anything                                # Nix
+```
+
 > [!WARNING]
 > Recording runs the original's real code. Work on a copy, and point a server at a test database.
 > `record --sandbox` and `app record --sandbox` run it with no network, the repository read-only
@@ -130,6 +142,8 @@ rust-anything doctor          # checks the runtimes your original needs, with th
 **Whole apps: CLIs and servers.** `app record` records a CLI (exit code, stdout, stderr, files written) or, with `--http`, a server's answers to every request. `app front-door` scaffolds `rust/app`, a Rust binary that owns the entry point and hands everything not ported yet to the original. `app wire` moves units over one at a time, `app replay` must stay at 100% while the fallback rate drops to zero, and `app lift` leaves a pure Rust app.
 
 **Side effects count.** A port that forgets to send the webhook or the email must fail. `app record --effects http,smtp` (or `--effect-env WEBHOOK_URL=http-url`) points the app at local stand-ins that record every outgoing call and mail, and `--db-dump "sqlite3 app.db .dump"` records the database after each request; replay checks the port does the same.
+
+**What `app lift` waits for.** `rust-anything obligations <repo>` lists what the original offers (exports, commands, flags, routes, environment variables, the places it fails on purpose), and `--evidence` links each item to the recorded cases that exercise it. `obligations --check` says what still blocks `app lift`: an item no case exercises, a family nobody attested, an expected file with a `...` line, a fallback the front door took that no case explains. Only exports can be listed in full; the rest is what the detectors recognise, and a person attests it (`obligations attest`) or waives an item with a reason (`obligations waive`); each decision writes an ADR. The MCP server offers `obligations`, `obligations_check` and `obligations_fallbacks`; the first two only read, the third writes only when given `write` or `inputs`, and none of them waives, attests or binds a case to an obligation: deciding is left to you. A port made with an earlier release stops at its next `app lift` until `obligations <repo> --check` lists nothing.
 
 **The original keeps changing?** `app drift` replays the original against its recording and lists what now answers differently, and the [GitHub Action](docs/install.md#in-ci) runs `gate` on every push.
 
@@ -182,6 +196,12 @@ rust-anything doctor          # checks the runtimes your original needs, with th
 | `rust-anything map <repo>` | Every unit, its crate, cases and last diff |
 | `rust-anything log <repo>` | Every switch on or off, wire, lift and gate result, from `rust/audit.jsonl` |
 | `rust-anything setup` / `doctor` / `mcp` | Install for agents, check runtimes, MCP server |
+
+## Learn Rust
+
+New to Rust, or coming from another language? [**Rust for Everyone**](book/) is a free beginner book. Every code example in it was compiled and run, and it is written to be read right here on GitHub. It is in English and 14 other languages. The translations are drafts that native speakers are welcome to fix ([how](book/REVIEWING.md)).
+
+PDF: [English](book/en/rust-for-everyone-en.pdf) · [简体中文](book/zh/rust-for-everyone-zh.pdf) · [Español](book/es/rust-for-everyone-es.pdf) · [Türkçe](book/tr/rust-for-everyone-tr.pdf) · [Русский](book/ru/rust-for-everyone-ru.pdf) · [Українська](book/uk/rust-for-everyone-uk.pdf) · [Deutsch](book/de/rust-for-everyone-de.pdf) · [Français](book/fr/rust-for-everyone-fr.pdf) · [日本語](book/ja/rust-for-everyone-ja.pdf) · [한국어](book/ko/rust-for-everyone-ko.pdf) · [Português](book/pt/rust-for-everyone-pt.pdf) · [العربية](book/ar/rust-for-everyone-ar.pdf) · [Tiếng Việt](book/vi/rust-for-everyone-vi.pdf) · [हिन्दी](book/hi/rust-for-everyone-hi.pdf) · [Bahasa Indonesia](book/id/rust-for-everyone-id.pdf) · [all 15 languages](https://rustanything.ai/docs/learn/rust-for-everyone)
 
 ## License
 
