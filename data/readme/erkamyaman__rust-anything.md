@@ -15,11 +15,9 @@
 <a href="https://discord.gg/FXhUEA8eBR"><img src="https://img.shields.io/badge/discord-join-111111?style=flat&colorA=111111&colorB=b34a1a" alt="Discord"></a>
 <a href="#license"><img src="https://img.shields.io/badge/license-MIT-111111?style=flat&colorA=111111&colorB=b34a1a" alt="MIT license"></a>
 <a href="https://rustanything.ai/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Frustanything.ai%2Fbadge-downloads.json&style=flat" alt="Total downloads, crates.io and npm"></a>
-<a href="https://crates.io/crates/rust-anything"><img src="https://img.shields.io/crates/d/rust-anything?style=flat&colorA=111111&colorB=b34a1a&label=crates.io%20downloads" alt="crates.io downloads"></a>
-<a href="https://www.npmjs.com/package/rust-anything"><img src="https://img.shields.io/npm/d18m/rust-anything?style=flat&colorA=111111&colorB=b34a1a&label=npm%20downloads" alt="npm downloads"></a>
 </p>
 
-**14.6K GitHub stars · 1.2K forks · 108 contributors** · #1 Rust repository of the day and the week on Trendshift
+**15.5K GitHub stars · 1.3K forks · 113 contributors** · #1 Rust repository of the day and the week on Trendshift
 
 > Rust Anything has no translator inside. Your coding agent writes the Rust. Rust Anything records what the original code does, replays every recorded case against the port, and only calls the port done when every case matches. [Docs](https://rustanything.ai/)
 
@@ -30,7 +28,7 @@
   </picture>
 </p>
 
-**Contents:** [Why](#why) · [Install](#install) · [Try it](#try-it) · [Results](#results) · [How it works](#how-it-works) · [Languages](#languages) · [Commands](#commands) · [Security and privacy](#security-and-privacy) · [Consulting](#consulting) · [Sponsors](#sponsors) · [License](#license) · [Community](#community)
+**Contents:** [Why](#why) · [Install](#install) · [Try it](#try-it) · [Results](#results) · [How it works](#how-it-works) · [How Shopify did it](#how-shopify-did-it) · [Languages](#languages) · [Commands](#commands) · [Security and privacy](#security-and-privacy) · [Consulting](#consulting) · [Sponsors](#sponsors) · [License](#license) · [Community](#community)
 
 ## Why
 
@@ -98,6 +96,7 @@ Real code someone else wrote, run through Rust Anything. Every row links to the 
 | [json-server](docs/real-world.md#json-server) | the whole server, lifted to a 5.3 MB Rust binary | 514/514 recorded requests | `GET /posts`, 50 connections: 19.7k to 115.0k requests/s |
 | [Fuse.js](docs/real-world.md#fusejs) | fuzzy search | 3,414/3,414 | 50,000 strings: **32x** on all cores, 5.3x on one |
 | [vercel/ms](docs/real-world.md#vercelms) | `parse`, `format` | 975/975, including 340 calls from its own Jest tests | `parse` x100,000 in a batch: **18x** |
+| [Maskito](docs/real-world.md#maskito) | input masks (`@maskito/core`, `@maskito/kit`), with a JS regex engine and the local time zone checked against V8 | 16,256/16,256, and 964 inputs it was not recorded on | number mask: **7.6x** per call; 1,000 to 10,000 numbers: **29x** on all cores, 9.8x to 12x on one; slower per call: a phone pattern (0.52x) and `parseDate` (0.72x) |
 
 Rust is not automatically faster. A small function called across a bridge one call at a time is often slower than the JIT, and `bench` shows it. Port what is hot, or batch it.
 
@@ -105,7 +104,11 @@ Rust is not automatically faster. A small function called across a bridge one ca
 
 **What counts as done.** Behavior, not your tests. `record` runs the original on generated and given inputs and saves what each call returns, throws and prints. A port is done when `gate` passes: every recorded case matches (including error types), and fmt, clippy, `cargo test`, the `unsafe` check, the stub check and the check for recorded answers pasted into the port all pass. Error messages are ignored by default. `record --messages` compares them in every later `diff` and `gate`. Go and Swift compare messages with or without `--messages`, except for Swift traps. Your own tests run too.
 
-**Your tests become cases.** `record --from-tests -- npx jest` (or `pytest`) runs the original's own suite and records the calls it makes to the unit. `--pin-clock` fixes the clock and random numbers on both sides (TS/JS with the napi bridge, and Python), so date-dependent code can match. Calls whose arguments include a function, a symbol, a cycle, a RegExp or an Error are left out of what `--from-tests` records.
+**Not a proof.** Rust Anything checks that a port matches the original program on the cases it ran. [Anneal](https://github.com/google/anneal) proves Rust code against a spec, such as `unsafe` code being free of undefined behavior. A port that keeps `unsafe` can have both: when Anneal is installed, `gate` runs it and prints an `anneal` line.
+
+**Choose the Python interpreter.** Set `RUST_ANYTHING_PYTHON` to the Python executable from your virtual environment. Python recording, diffing, gating, building and enabling use that interpreter. `doctor` shows the selected executable. For `record --from-tests`, the test command you pass after `--` still runs as given.
+
+**Your tests become cases.** `record --from-tests -- npx jest` (or `pytest`) runs the original's own suite and records the calls it makes to the unit. `--pin-clock` fixes the clock and random numbers on both sides (TS/JS with the napi bridge, and Python), so date-dependent code can match. Calls whose arguments include a function, a symbol, a cycle or an Error are left out of what `--from-tests` records.
 
 <p align="center">
   <picture>
@@ -132,11 +135,22 @@ Rust is not automatically faster. A small function called across a bridge one ca
 
 **Agents.** `rust-anything setup` adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode. Any other MCP client can run `rust-anything mcp`, and the skill also installs on its own with `npx skills add erkamyaman/rust-anything` (see [install](docs/install.md)).
 
+## How Shopify did it
+
+Shopify rewrote its Storefront Renderer from Ruby to Rust in about 90 days, in time for Black Friday, with agents writing the Rust and saved examples of the Ruby behavior (they call them specs) judging every change: [90 days to Black Friday](https://shopify.engineering/rust) (Logan Martel, December 2026). In the article's numbers:
+
+- 20 specs passing on day one, more than 34,000 by the end;
+- nearly 20,000 pull requests merged by Black Friday;
+- half the CPU and half the median response time of Ruby, with median server response time down 48%;
+- about 350 billion requests over the five days of Black Friday and Cyber Monday, without a single incident.
+
+Shopify did not use Rust Anything. It is the same approach, packaged for your app: recorded cases are the specs, `diff`, `gate` and `app replay` judge every change locally, `fuzz --keep`, `shadow` and `app shadow --keep` find the cases nobody wrote, and the front door moves one unit at a time with a kill switch. What their write-up teaches, and which command does each part: [porting guide](docs/porting-guide.md) and [rollout](docs/rollout.md).
+
 ## Languages
 
 | Language | Status | Checked on |
 | --- | --- | --- |
-| TypeScript/JavaScript | Verified | ESLint, Prettier, json-server, Fuse.js, vercel/ms |
+| TypeScript/JavaScript | Verified | ESLint, Prettier, json-server, Fuse.js, vercel/ms, Maskito |
 | Python | Verified | CPython's `colorsys` (2,400/2,400 cases) |
 | Go | Verified | Go's `path` (2,642/2,642) |
 | Ruby | Verified | `shellwords` from Ruby 3.3 (1,617/1,617) |
@@ -159,8 +173,9 @@ Rust is not automatically faster. A small function called across a bridge one ca
 | `rust-anything profile <repo> -- <workload>` | What is hot under a real workload, and what to port or batch |
 | `rust-anything bridge <repo> <unit>` | Rust crate with bindings for one unit, stubs in `src/port.rs` |
 | `rust-anything record <crate>` | Record what the original returns, throws and prints (`--inputs`, `--from-tests`, `--pin-clock`) |
+| `rust-anything explore <crate>` | Every state a class reaches, each by its shortest call sequence (`--dot` draws the graph) |
 | `rust-anything diff <crate>` | Replay every recorded case against the Rust module |
-| `rust-anything bench <crate>` | Time the original and Rust on the recorded cases, bridge included |
+| `rust-anything bench <crate>` | Time the original and Rust on the recorded cases, bridge included; names the load average and Node version and warns when either is off |
 | `rust-anything fuzz <crate>` | Fresh inputs through both sides: what the recording did not cover |
 | `rust-anything gate <crate>` | The definition of done |
 | `rust-anything selftest` | Plant wrong ports in a scratch folder and check that `diff` and `gate` refuse each |
@@ -168,8 +183,10 @@ Rust is not automatically faster. A small function called across a bridge one ca
 | `rust-anything report <crate>` | `REPORT.md` and a card for a pull request |
 | `rust-anything app record` / `front-door` / `wire` / `replay` / `lift` / `drift` | Port a whole CLI or server |
 | `rust-anything obligations <repo>` | What the original offers, and with `--check` what still blocks `app lift` |
+| `rust-anything result <id>` | Read part of a result too large to give whole (`--detail summary` or `auto` keeps it), by JSON pointer, `--match` and pages |
 | `rust-anything rules <repo> --add "<rule>"` | Behavior you corrected, kept by every later port |
 | `rust-anything map <repo>` | Every unit, its crate, cases and last diff |
+| `rust-anything cases <crate>` | Per function: cases, share that threw, top errors; `--stats` adds value kinds per argument and result; `--minimize` lists cases that add nothing new |
 | `rust-anything log <repo>` | Every switch on or off, wire, lift and gate result, from `rust/audit.jsonl` |
 | `rust-anything setup` / `doctor` / `mcp` | Install for agents, check runtimes, MCP server |
 
