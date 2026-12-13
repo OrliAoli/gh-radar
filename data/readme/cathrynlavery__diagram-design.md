@@ -364,7 +364,7 @@ The model already understood the content. What it was missing was taste, so I wr
 </tr>
 </table>
 
-Several types have named variants that share their reference: Line covers slopegraph, ridgeline, streamgraph and bump; Scatter covers bubble, beeswarm and box plot; Treemap covers marimekko; Dependency covers arc diagram.
+Several types have named variants that share their reference: Line covers slopegraph, ridgeline, streamgraph and bump; Scatter covers bubble, beeswarm and box plot; Treemap covers marimekko; Dependency covers arc diagram and problem investigation.
 
 Architecture can nest administrative bands and traffic boxes in one snapshot when the hierarchy itself is the claim: dashed rx=4 bands for billing and permissions, solid rx=8 boxes for networks, and managed services outside every subnet. See the [containment example](skills/diagram-design/assets/example-architecture-containment.html) and [type-architecture.md](skills/diagram-design/references/type-architecture.md).
 
@@ -467,6 +467,10 @@ cp skills/diagram-design/assets/template.html my-diagram.html        # minimal l
 cp skills/diagram-design/assets/template-full.html my-diagram.html   # editorial with summary cards
 cp skills/diagram-design/assets/template-motion.html my-diagram.html # optional accessible motion
 ```
+
+### Interactive architecture and data-flow documents
+
+Ask the skill to “generate an interactive architecture document from this project” or “explore the connections between services”. Open the generated HTML locally. Focus or hover over a service to trace its incoming and outgoing links, then click or press Enter to pin it. Select a neighbor to continue tracing. Filter by connection type or press Escape to clear the selection. The full topology and service descriptions are available for print and offline reading. [Open the working example](skills/diagram-design/assets/template-explore.html).
 
 ### Semantic patterns and optional motion
 

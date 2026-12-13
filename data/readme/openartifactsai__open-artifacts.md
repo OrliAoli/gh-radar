@@ -12,7 +12,7 @@ your agent for a slide deck, a UI design, a design system, a whiteboard, a sprea
 A local page opens it in a real editor, where you can fix a title, move a sticky note, leave comments, and export. Then
 "Send to agent" sends your comments back to the agent's session.
 
-https://github.com/user-attachments/assets/0d141d5a-5176-4ddd-af0d-51c0df259363
+https://github.com/user-attachments/assets/148727c2-e51a-433f-9aca-7b6c47f178c7
 
 Everything runs on your machine. No account, no upload, no specific model or vendor. A page or an editor that asks a
 model to write (a quiz that grades answers, Sheets suggesting a formula) uses the source you pick and allow: your own
@@ -53,14 +53,14 @@ adapters. Apps not written in JavaScript use the stdio bridge (`open-artifacts h
 
 | Type | What you get | Folder marker | Exports | Guides |
 |---|---|---|---|---|
-| **Slides** | A 1920×1080 (or 4:3) deck: slide rail, overview, speaker notes, builds, transitions, presenter mode, polygon picture frames | `project/deck.json` | PDF, PPTX, HTML, PNG | [Guide](docs/types/slides.md) · [SKILL](artifact-types/slides/SKILL.md) |
+| **Slides** | A 1920×1080 (or 4:3) deck: slide rail, overview, speaker notes, builds, transitions, presenter mode, editable diagrams, layout checks, polygon picture frames | `project/deck.json` | PDF, PPTX, HTML, PNG | [Guide](docs/types/slides.md) · [SKILL](artifact-types/slides/SKILL.md) |
 | **Design** | An infinite canvas of live `.dc.html` artboards: screens, components, click-through prototypes, notes, pages | `project/canvas.json` | PNG, JPEG, PDF, HTML | [Guide](docs/types/design.md) · [SKILL](artifact-types/design/SKILL.md) |
-| **Design System** | A brand book: tokens, colors with contrast checks, type specimens, live component previews, assets. Designs, decks, dashboards, and films can install it | `project/design-system.json` | — | [Guide](docs/types/design-system.md) · [SKILL](artifact-types/design-system/SKILL.md) |
+| **Design System** | Searchable brand book with theme tokens, contrast checks, typography, component previews and assets. Install a copy in Design, Slides, Data or Motion | `project/design-system.json` | Whole folder (.zip) | [Guide](docs/types/design-system.md) · [SKILL](artifact-types/design-system/SKILL.md) |
 | **Whiteboard** | A shared infinite board: stickies, shapes, arrows, ink, images, tables, embeds, live cursors, timer | `db/board/meta.json` | PNG, GIF, MP4 | [Guide](docs/types/whiteboard.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
 | **Sheets** | A shared spreadsheet: several sheets of cells, a full formula engine, number formats, borders, merged cells, tables with filters, dropdowns, checkboxes, conditional formats, frozen and grouped rows, charts from cells, CSV import, cell history, formulas, rules and charts from words with your own model | `sheet/sheet.json` | XLSX, CSV | [Guide](docs/types/sheets.md) · [SKILL](artifact-types/sheets/SKILL.md) |
-| **Data** | A live dashboard or report: datasets from CSV/JSON/text uploads, live MCP connector queries or calculations, drawn by a plain HTML/CSS/d3 page; Sources shows where each number comes from; filters, hand edits, remix drafts | `db/dash/meta.json` | PDF, HTML, JSON | [Guide](docs/types/data.md) · [SKILL](artifact-types/data/SKILL.md) |
-| **Docs** | A living document in tabs: headings, lists, tables, pictures, dates, mentions and dropdowns; suggested edits to accept or reject, comments, a version history per tab; imports Markdown, Word and PDF | `doc/doc.json` | Markdown, Word, PDF, HTML | [Guide](docs/types/docs.md) · [SKILL](artifact-types/docs/SKILL.md) |
-| **Motion** | A short animated film: scenes in HTML/CSS/JS drawn from time, a generated score, rough cut then final, captions and voiceover; retype, recolor, refont, recut and restyle by hand; comments pinned to a moment or a spot in the frame | `db/film/meta.json` | MP4, GIF, HTML, ZIP | [Guide](docs/types/motion.md) · [SKILL](artifact-types/motion/SKILL.md) |
+| **Data** | Live dashboards and reports from uploads, MCP queries and calculations. Trace a number, search the page, link to a chart, follow a teammate or edit a draft. | `db/dash/meta.json` | PDF, HTML, JSON | [Guide](docs/types/data.md) · [SKILL](artifact-types/data/SKILL.md) |
+| **Docs** | A living document in tabs: headings, lists, tables, charts, diagrams, pictures, dates, mentions and dropdowns; suggested edits to accept or reject, comments, a version history per tab; imports Markdown, Word and PDF | `doc/doc.json` | Markdown, plain text, Word, PDF, HTML | [Guide](docs/types/docs.md) · [SKILL](artifact-types/docs/SKILL.md) |
+| **Motion** | Animated films with sound, captions, scene timing and frame comments. Recording and alternate cuts are optional. | `db/film/meta.json` | MP4 and GIF, optionally MOV, HTML and ZIP | [Guide](docs/types/motion.md) · [SKILL](artifact-types/motion/SKILL.md) |
 | **Page** | A free HTML page the agent writes whole: a widget, tool, mini game or explainer page, with the runtime capabilities it declares (a shared database, uploads, comments, live messages, a model you pick, your connectors' tools); publishes to a self-hosted Node or Cloudflare site | `index.html` | — | [Guide](docs/types/page.md) · [SKILL](artifact-types/page/SKILL.md) |
 
 Each type folder is a self-contained skill: `SKILL.md` tells the agent how to write it, `reference/` documents the
@@ -80,7 +80,8 @@ If you already have Open Artifacts, let it do this instead, from the plugin it c
 works offline). With Open Artifacts Desktop (**Agent plugins** in the sidebar) or the command line
 (`npm install -g @openartifactsai/cli`), it finds your agent apps, shows the plugin version in each, and installs,
 updates or removes the plugin for Claude Code, Codex, GitHub Copilot CLI, Grok Build, Cursor, Antigravity, Hermes,
-Devin, Pi, OMP and DeepSeek Harness (its app on macOS, or npm's `dsh` on PATH), and on macOS Orca:
+Devin, Pi, OMP, OpenCode, MiniMax Code and DeepSeek Harness (its app on macOS, or npm's `dsh` on PATH), and on macOS
+Orca and WorkBuddy:
 
 ```bash
 open-artifacts agents list
@@ -88,8 +89,12 @@ open-artifacts agents install claude-code
 ```
 
 Orca asks once what the plugin may do: Desktop asks you, and the command line says to run it again with
-`--approve <fingerprint>`. ZCode installs its plugin only in its own plugin store: `open-artifacts agents guide zcode`
-prints the steps, and `open-artifacts agents prepare zcode` prepares the folder they use. The table below is the other way, from each plugin's
+`--approve <fingerprint>`. Orca does the install itself, so a closed Orca is opened in the background first. ZCode installs its plugin only in its own plugin store: `open-artifacts agents guide zcode`
+prints the steps, and `open-artifacts agents prepare zcode` prepares the folder they use. For Doubao Work,
+`open-artifacts agents install doubao` uploads the plugin with Doubao's developer command line, signing in on Doubao's
+page the first time; `open-artifacts agents guide doubao` also gives a prompt to paste into a Doubao task, and the
+steps to upload the ZIP by hand. For Kimi Work (macOS), `open-artifacts agents install kimi` registers the plugin in
+Kimi Work's Personal plugins with the command line inside the app, and you install it there with one click. The table below is the other way, from each plugin's
 own repository with the app's own commands. Keep to one way per computer;
 [Install and upgrade](plugins/README.md#install-and-upgrade) has the details, including what happens when you switch.
 
@@ -104,26 +109,36 @@ own repository with the app's own commands. Keep to one way per computer;
 | [Grok Build](plugins/grok/README.md) | Run `grok plugin install openartifactsai/open-artifacts-grok --trust` (or `grok plugin install` the extracted `grok/` folder), then start a new `grok` session. |
 | [ZCode](plugins/zcode/README.md) | Clone `https://github.com/openartifactsai/open-artifacts-zcode` to a permanent location, add that folder as a plugin marketplace in Plugin Marketplace, then install **Open Artifacts** from the listing. |
 | [Devin](plugins/devin/README.md) (CLI, Devin Desktop) | Run `devin plugins install openartifactsai/open-artifacts-devin`, then start a new session. |
+| [WorkBuddy](plugins/workbuddy/README.md) (WorkBuddy AI desktop app) | In WorkBuddy, add `openartifactsai/open-artifacts-workbuddy` as a plugin marketplace (or the extracted `open-artifacts-plugins` folder), install **Open Artifacts** from it, then start a new task. |
+| [Doubao Work](plugins/doubao/README.md) (豆包工作, macOS) | Run `npx -y @openartifactsai/cli@latest agents install doubao` (or **Install** in Open Artifacts Desktop's **Agent plugins**; add `--registry=https://registry.npmjs.org` after `-y` when your npm mirror lags). The first time, open the sign-in link it prints, check the code and approve, then run it again. Then start a new 「本地电脑」 (Local computer) task and ask for it by name (「用 Open Artifacts 做……」) or pick it under 「技能」 (Skills); a plain request goes to Doubao's own skills. By hand: upload `open-artifacts-doubao.zip` from a release's **Assets** in 「插件 · 技能」 (Plugins · Skills), the 「插件」 tab, 「+ 添加」 (Add), 「上传插件」 (Upload plugin). The first use downloads the runtime (about 26 MB). |
+| [Kimi Work](plugins/kimi/README.md) (Moonshot AI's desktop app, macOS) | Run `npx -y @openartifactsai/cli@latest agents install kimi` (or **Install** in Open Artifacts Desktop's **Agent plugins**), then in Kimi Work open **Plugins**, the **Personal** tab, and install **Open Artifacts** (+). It has no repository of its own: by hand, extract `open-artifacts-plugins.zip` to a permanent location and register its `kimi/` folder with the command in the guide. |
+| [MiniMax Code](plugins/minimax/README.md) (MiniMax's desktop agent app) | Run `npx -y @openartifactsai/cli@latest agents install minimax` (or **Install** in Open Artifacts Desktop's **Agent plugins**), then start a new session in MiniMax Code. It has no repository of its own: by hand, copy the `minimax/` folder of `open-artifacts-plugins.zip` to `~/.minimax/plugins/open-artifacts`. The first use downloads the runtime when the computer has none. |
 | [Orca](plugins/orca/README.md) (1.4.276+) | Alongside your agents' own plugins: run `orca plugin install https://github.com/openartifactsai/open-artifacts-orca`, then run it again with the `--approve <fingerprint>` it prints to approve the access it lists. |
 | [ChatGPT on the web](plugins/chatgpt/README.md) | Run the prebuilt connector from the extracted `chatgpt/` folder and connect it over HTTPS. |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | In Plugins, choose **Add plugin** and enter `dsh-open-artifacts` as the npm package. In the CLI, run `dsh plugin --profile web add dsh-open-artifacts` for the web profile (without dsh installed, `npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts`; pnpm is needed). |
 | [Pi](plugins/pi/README.md) | Run `pi install npm:pi-open-artifacts`, then start a new Pi session. |
 | [OMP](plugins/omp/README.md) | Run `omp plugin install npm:omp-open-artifacts`, then start a new OMP session. |
+| [OpenCode](plugins/opencode/README.md) (OpenCode 2) | Run `opencode plugin add opencode-open-artifacts`, then start a new session. |
 | [Hermes Agent](plugins/hermes/README.md) | Clone `https://github.com/openartifactsai/open-artifacts-hermes` as `~/.hermes/plugins/open-artifacts`, run `hermes plugins enable open-artifacts`, and allow it to start turns with `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true`. |
 
 To upgrade, run your app's update command from the linked guide (`claude plugin update`, `codex plugin marketplace
 upgrade`, `copilot plugin update`, `devin plugins update`, `git pull` in a cloned folder): each release updates these
 repositories. If you installed with `open-artifacts agents install`, run `open-artifacts agents update --all` after
 updating Open Artifacts instead. If you installed from the ZIP or a source checkout, the guide's Upgrade section says
-how to switch to the repository, or how to replace the extracted folder with the new ZIP's.
+how to switch to the repository, or how to replace the extracted folder with the new ZIP's. For Doubao Work, run
+`open-artifacts agents update doubao` (or the install command again), or upload the new release's
+`open-artifacts-doubao.zip`. For Kimi Work, run `open-artifacts agents update kimi` after updating Open Artifacts,
+then click **Update** on **Open Artifacts** in Kimi Work's **Plugins**, the **Personal** tab. For MiniMax Code, run
+`open-artifacts agents update minimax` after updating Open Artifacts, then start a new session.
 
 Coming from Open Artifact (0.22 and earlier), whose plugins were named `open-artifact`: the old plugin keeps
 working, and its runtime keeps updating, until you switch. To switch, run `open-artifacts agents migrate <app>`, or
 uninstall it and install `open-artifacts` as above; [Switching from the `open-artifact` plugin](plugins/README.md#switching-from-the-open-artifact-plugin) has the
 details, and each app's guide the commands.
 
-In DeepSeek Harness, use **Update** on the Open Artifacts page when a new version is offered. If you previously
+In DeepSeek Harness, use **Update** on the Open Artifacts page to update the plugin. If you previously
 linked a local checkout, remove the linked plugin in Plugins and add `dsh-open-artifacts` from npm.
+You can leave the plugin enabled when installing a DeepSeek Harness desktop update.
 
 In a new session, try one of these prompts.
 
@@ -139,7 +154,8 @@ In a new session, try one of these prompts.
 ```
 
 The plugin adds the `Artifact`, `ArtifactData` and `ArtifactComments` MCP tools, the skill, and hooks that bring
-page comments back into the session. How each app gets comments back, and what was tested in each, is in
+page comments back into the session. Doubao Work's plugin is the skill alone: its agent runs the command line, and
+after you send comments you tell it to check them. How each app gets comments back, and what was tested in each, is in
 [plugins/README.md](plugins/README.md).
 
 In an app that shows [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps), the agent also gets a
@@ -216,8 +232,9 @@ node scripts/build-plugins.mjs
 For local plugin development, use `dist/plugins/` wherever the installation guides use the extracted folder.
 
 To run Desktop from the latest local sources with hot updates, use `npm run desktop` at the repository root. It
-installs missing dependencies, builds the runtime and app, and watches changes. React/CSS update in place; main-process,
-preload and runtime changes rebuild and restart. The development profile is `.desktop-dev/`, the daemon port is 4890;
+installs missing dependencies, builds the runtime and app, and watches changes. React/CSS update in place; runtime changes
+rebuild and restart only the daemon (the open tabs reload); main-process and preload changes wait until you type `r`
+in its terminal, so the app never jumps to the front by itself. The development profile is `.desktop-dev/`, the daemon port is 4890;
 override them with `npm run desktop -- --home /tmp/oa-desktop --port 4891`. Your agents use another daemon, so to
 build artifacts with them from Desktop, run `npm run desktop -- --shared-home`. See the [Desktop development guide](apps/desktop/DEVELOPMENT.md).
 
@@ -238,7 +255,7 @@ node scripts/build-wasm.mjs   # needs cargo + wasm32-unknown-unknown, wasm-bindg
 
 `node scripts/build-npm.mjs` stages the npm packages in `dist/npm/`: the `@openartifactsai/*` libraries (compiled to
 JavaScript with type declarations), `@openartifactsai/cli` (the `open-artifacts` command with the daemon vendored),
-`dsh-open-artifacts`, `pi-open-artifacts` and `omp-open-artifacts`. To release:
+`dsh-open-artifacts`, `pi-open-artifacts`, `omp-open-artifacts` and `opencode-open-artifacts`. To release:
 
 1. Raise the versions (every package and plugin manifest shares one version).
 2. Run `node scripts/changelog.mjs` for the commits since the last tag, and add a `## [x.y.z] - date` entry at the top
@@ -246,9 +263,10 @@ JavaScript with type declarations), `@openartifactsai/cli` (the `open-artifacts`
    compare link at the bottom.
 3. Commit, then push a tag (`v0.9.0`). The [Publish to npm](.github/workflows/publish-npm.yml) workflow requires a
    changelog entry for the tag. It publishes new package versions through npm trusted publishing, attaches
-   `open-artifacts-plugins.zip` to the tag's GitHub release and uses the changelog entry as its release notes. It
+   `open-artifacts-plugins.zip` and the Doubao Work plugin, `open-artifacts-doubao.zip`, to the tag's GitHub release
+   and uses the changelog entry as its release notes. It
    then commits each plugin's build to the repository its app installs it from (`open-artifacts-claude-code`,
-   `-codex`, `-copilot`, `-cursor`, `-devin`, `-zcode`, `-hermes`, `-agy`, `-grok`, `-orca`) and the skill to
+   `-codex`, `-copilot`, `-cursor`, `-devin`, `-zcode`, `-hermes`, `-agy`, `-grok`, `-workbuddy`, `-orca`) and the skill to
    `open-artifacts-skills`, tagged with the version, so installed plugins update with their app's own command. The
    website is maintained outside this repository and is deployed separately after a release.
 
@@ -292,7 +310,7 @@ See [desktop release setup](apps/desktop/RELEASING.md).
 | `packages/sheets-core`, `sheets-editor` | Sheets model (workbook, cells, styles, tables, charts) and editor. |
 | `packages/data-core`, `data-editor` | Data model (datasets, queries, rules, the dashboard page) and editor. |
 | `packages/docs-core`, `docs-editor` | Docs model (blocks and characters with ids, ops, suggestions, markdown) and editor. |
-| `packages/motion-core`, `motion-stage`, `motion-audio`, `motion-export`, `motion-editor` | Motion model (film store, scenes, by-hand records), the sandboxed stage and its `kit`, score synthesis, MP4/GIF/HTML/ZIP export, and the player. |
+| `packages/motion-core`, `motion-stage`, `motion-audio`, `motion-export`, `motion-editor` | Film documents, keyframes, the sandboxed stage and its `kit`, audio synthesis and mixing, the timeline editor and exports. |
 | **Shared** | |
 | `packages/live-store` | Live document sync shared by Whiteboard, Data and Motion. |
 | `packages/ui`, `editor-kit`, `export-kit` | UI kit (Base UI + Tailwind), what editors share (comments, history, presence…), browser-side exports. |
