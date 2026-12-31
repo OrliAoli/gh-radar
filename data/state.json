@@ -12,13 +12,13 @@
     },
     "Graphify-Labs/graphify": {
       "first_seen": "2026-09-17",
-      "periods_on_board": 27,
-      "last_published": "2026-12-28"
+      "periods_on_board": 28,
+      "last_published": "2026-12-31"
     },
     "tt-a1i/archify": {
       "first_seen": "2026-09-17",
-      "periods_on_board": 23,
-      "last_published": "2026-12-28"
+      "periods_on_board": 24,
+      "last_published": "2026-12-31"
     },
     "tradecatlabs/vibe-coding-cn": {
       "first_seen": "2026-09-17",
@@ -67,13 +67,13 @@
     },
     "vllm-project/vllm": {
       "first_seen": "2026-09-17",
-      "periods_on_board": 26,
-      "last_published": "2026-12-22"
+      "periods_on_board": 27,
+      "last_published": "2026-12-31"
     },
     "sgl-project/sglang": {
       "first_seen": "2026-09-17",
-      "periods_on_board": 31,
-      "last_published": "2026-12-28"
+      "periods_on_board": 32,
+      "last_published": "2026-12-31"
     },
     "kvcache-ai/ktransformers": {
       "first_seen": "2026-09-17",
@@ -172,8 +172,8 @@
     },
     "paperclipai/paperclip": {
       "first_seen": "2026-09-26",
-      "periods_on_board": 22,
-      "last_published": "2026-12-25"
+      "periods_on_board": 23,
+      "last_published": "2026-12-31"
     },
     "lyogavin/airllm": {
       "first_seen": "2026-09-17",
@@ -257,8 +257,8 @@
     },
     "cathrynlavery/diagram-design": {
       "first_seen": "2026-10-07",
-      "periods_on_board": 10,
-      "last_published": "2026-12-28"
+      "periods_on_board": 11,
+      "last_published": "2026-12-31"
     },
     "Autumn-27/ARTEX": {
       "first_seen": "2026-10-04",
@@ -292,13 +292,13 @@
     },
     "blader/humanizer": {
       "first_seen": "2026-10-16",
-      "periods_on_board": 23,
-      "last_published": "2026-12-28"
+      "periods_on_board": 24,
+      "last_published": "2026-12-31"
     },
     "Leonxlnx/taste-skill": {
       "first_seen": "2026-09-17",
-      "periods_on_board": 11,
-      "last_published": "2026-12-13"
+      "periods_on_board": 12,
+      "last_published": "2026-12-31"
     },
     "vxcontrol/pentagi": {
       "first_seen": "2026-10-10",
@@ -557,13 +557,13 @@
     },
     "garrytan/gstack": {
       "first_seen": "2026-09-17",
-      "periods_on_board": 7,
-      "last_published": "2026-12-28"
+      "periods_on_board": 8,
+      "last_published": "2026-12-31"
     },
     "liyupi/ai-guide": {
       "first_seen": "2026-10-08",
-      "periods_on_board": 5,
-      "last_published": "2026-12-28"
+      "periods_on_board": 6,
+      "last_published": "2026-12-31"
     },
     "flyhero/antumi": {
       "first_seen": "2026-12-04",
@@ -587,8 +587,8 @@
     },
     "datawhalechina/llm-cookbook": {
       "first_seen": "2026-12-07",
-      "periods_on_board": 7,
-      "last_published": "2026-12-28"
+      "periods_on_board": 8,
+      "last_published": "2026-12-31"
     },
     "openartifactsai/open-artifacts": {
       "first_seen": "2026-12-05",
@@ -617,8 +617,8 @@
     },
     "BitterSecurity/Decepticon": {
       "first_seen": "2026-10-11",
-      "periods_on_board": 3,
-      "last_published": "2026-12-19"
+      "periods_on_board": 4,
+      "last_published": "2026-12-31"
     },
     "langbot-app/LangBot": {
       "first_seen": "2026-09-17",
@@ -647,13 +647,13 @@
     },
     "O2eg/prompt-and-agent-engineering": {
       "first_seen": "2026-12-13",
-      "periods_on_board": 3,
-      "last_published": "2026-12-28"
+      "periods_on_board": 4,
+      "last_published": "2026-12-31"
     },
     "mvanhorn/last30days-skill": {
       "first_seen": "2026-09-17",
-      "periods_on_board": 2,
-      "last_published": "2026-12-28"
+      "periods_on_board": 3,
+      "last_published": "2026-12-31"
     },
     "NVIDIA/NOCA": {
       "first_seen": "2026-12-22",
@@ -687,8 +687,8 @@
     },
     "sfumato-ai/seppia": {
       "first_seen": "2026-12-08",
-      "periods_on_board": 2,
-      "last_published": "2026-12-28"
+      "periods_on_board": 3,
+      "last_published": "2026-12-31"
     },
     "MengTo/Skills": {
       "first_seen": "2026-12-22",
@@ -697,8 +697,8 @@
     },
     "nexu-io/opentv": {
       "first_seen": "2026-12-17",
-      "periods_on_board": 2,
-      "last_published": "2026-12-28"
+      "periods_on_board": 3,
+      "last_published": "2026-12-31"
     },
     "nexu-io/openmotion": {
       "first_seen": "2026-12-28",
@@ -707,8 +707,8 @@
     },
     "thisnick/agent-wechat": {
       "first_seen": "2026-12-26",
-      "periods_on_board": 1,
-      "last_published": "2026-12-28"
+      "periods_on_board": 2,
+      "last_published": "2026-12-31"
     },
     "future-agi/future-agi": {
       "first_seen": "2026-12-26",
@@ -724,6 +724,21 @@
       "first_seen": "2026-12-25",
       "periods_on_board": 1,
       "last_published": "2026-12-28"
+    },
+    "0x0funky/agent-sprite-forge": {
+      "first_seen": "2026-11-01",
+      "periods_on_board": 1,
+      "last_published": "2026-12-31"
+    },
+    "lusor-ai/lusor": {
+      "first_seen": "2026-12-28",
+      "periods_on_board": 1,
+      "last_published": "2026-12-31"
+    },
+    "cursor/plugins": {
+      "first_seen": "2026-09-25",
+      "periods_on_board": 1,
+      "last_published": "2026-12-31"
     }
   },
   "periods": [
@@ -760,6 +775,7 @@
     "2026-12-19",
     "2026-12-22",
     "2026-12-25",
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-31"
   ]
 }
