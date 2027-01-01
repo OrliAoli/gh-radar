@@ -5,146 +5,146 @@
     <link>https://github.com/trending</link>
     <description>AI / Agent 领域的每日 GitHub 雷达</description>
     <language>zh-cn</language>
-    <lastBuildDate>Thu, 31 Dec 2026 07:15:07 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:36:26 GMT</lastBuildDate>
     <item>
       <title>[TypeScript] paperclipai/paperclip</title>
       <link>https://github.com/paperclipai/paperclip</link>
-      <description>The open-source app everyone uses to manage agents at work | 总星 125795 | 无今日增量数据</description>
-      <guid isPermaLink="false">paperclipai/paperclip#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>The open-source app everyone uses to manage agents at work | 总星 126006 | 无今日增量数据</description>
+      <guid isPermaLink="false">paperclipai/paperclip#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[-] blader/humanizer</title>
       <link>https://github.com/blader/humanizer</link>
-      <description>Agent skill that removes signs of AI-generated writing from text | 总星 86147 | 无今日增量数据</description>
-      <guid isPermaLink="false">blader/humanizer#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>Agent skill that removes signs of AI-generated writing from text | 总星 86364 | 无今日增量数据</description>
+      <guid isPermaLink="false">blader/humanizer#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[JavaScript] tt-a1i/archify</title>
       <link>https://github.com/tt-a1i/archify</link>
-      <description>Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more. | 总星 116062 | 无今日增量数据</description>
-      <guid isPermaLink="false">tt-a1i/archify#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more. | 总星 116408 | 无今日增量数据</description>
+      <guid isPermaLink="false">tt-a1i/archify#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[Python] Graphify-Labs/graphify</title>
       <link>https://github.com/Graphify-Labs/graphify</link>
-      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store. | 总星 167284 | 无今日增量数据</description>
-      <guid isPermaLink="false">Graphify-Labs/graphify#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
-    </item>
-    <item>
-      <title>[Python] mvanhorn/last30days-skill</title>
-      <link>https://github.com/mvanhorn/last30days-skill</link>
-      <description>The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket &amp; 15+ sources. | 总星 89076 | 无今日增量数据</description>
-      <guid isPermaLink="false">mvanhorn/last30days-skill#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store. | 总星 167676 | 无今日增量数据</description>
+      <guid isPermaLink="false">Graphify-Labs/graphify#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[HTML] cathrynlavery/diagram-design</title>
       <link>https://github.com/cathrynlavery/diagram-design</link>
-      <description>Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop. | 总星 84927 | 无今日增量数据</description>
-      <guid isPermaLink="false">cathrynlavery/diagram-design#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop. | 总星 85031 | 无今日增量数据</description>
+      <guid isPermaLink="false">cathrynlavery/diagram-design#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
+    </item>
+    <item>
+      <title>[TypeScript] realMatthewhsu/folkbench-mcp</title>
+      <link>https://github.com/realMatthewhsu/folkbench-mcp</link>
+      <description>Folkbench MCP 服务器（MCP Server）｜在 Claude Code、Codex、Cursor 和 VS Code 中查 AI API 中转站推荐与测评。GPT、Claude、Gemini 中转站哪个好？用中转测评工具按模型查中转站排名、可用率、首字延迟和降智检测记录。想找便宜中转站？按 Token 用量做中转站价格对比，查看 API 价格和预估费用。支持中转站比价、稳定性排行榜和成本排行榜。 | 总星 1227 | 无今日增量数据</description>
+      <guid isPermaLink="false">realMatthewhsu/folkbench-mcp#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[JavaScript] liyupi/ai-guide</title>
       <link>https://github.com/liyupi/ai-guide</link>
-      <description>程序员鱼皮的 AI 资源大全 + Vibe Coding 零基础教程，分享 OpenClaw 保姆级教程、大模型玩法（DeepSeek / GPT / Gemini / Claude / GLM）、最新 AI 资讯、Prompt 提示词大全、AI 知识百科（Agent Skills / RAG / MCP / A2A）、AI 编程教程（Harness Engineering）、AI 工具用法（Cursor / Claude Code / TRAE / Codex / Copilot）、AI 开发框架教程（Spring AI / LangChain）、AI 产品变现指南，帮你快速掌握 AI 技术，走在时代前沿。本项目为开源文档 aiguide，已升级为鱼皮 AI 导航网站 | 总星 23320 | 无今日增量数据</description>
-      <guid isPermaLink="false">liyupi/ai-guide#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>程序员鱼皮的 AI 资源大全 + Vibe Coding 零基础教程，分享 OpenClaw 保姆级教程、大模型玩法（DeepSeek / GPT / Gemini / Claude / GLM）、最新 AI 资讯、Prompt 提示词大全、AI 知识百科（Agent Skills / RAG / MCP / A2A）、AI 编程教程（Harness Engineering）、AI 工具用法（Cursor / Claude Code / TRAE / Codex / Copilot）、AI 开发框架教程（Spring AI / LangChain）、AI 产品变现指南，帮你快速掌握 AI 技术，走在时代前沿。本项目为开源文档 aiguide，已升级为鱼皮 AI 导航网站 | 总星 23357 | 无今日增量数据</description>
+      <guid isPermaLink="false">liyupi/ai-guide#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[Python] O2eg/prompt-and-agent-engineering</title>
       <link>https://github.com/O2eg/prompt-and-agent-engineering</link>
-      <description>A practical guide to prompt engineering and agentic software development, from writing and evaluating prompts to guiding coding agents with specs, project instructions, and code review. | 总星 1689 | 无今日增量数据</description>
-      <guid isPermaLink="false">O2eg/prompt-and-agent-engineering#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>A practical guide to prompt engineering and agentic software development, from writing and evaluating prompts to guiding coding agents with specs, project instructions, and code review. | 总星 1684 | 无今日增量数据</description>
+      <guid isPermaLink="false">O2eg/prompt-and-agent-engineering#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[Rust] thisnick/agent-wechat</title>
       <link>https://github.com/thisnick/agent-wechat</link>
       <description>Open source WeChat client alternative for desktop, CLI, API &amp; AI agents (OpenClaw) · 开源微信客户端 | 总星 5815 | +1877 stars today</description>
-      <guid isPermaLink="false">thisnick/agent-wechat#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <guid isPermaLink="false">thisnick/agent-wechat#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[Python] 0x0funky/agent-sprite-forge</title>
       <link>https://github.com/0x0funky/agent-sprite-forge</link>
-      <description>Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser. | 总星 15166 | +2326 stars today</description>
-      <guid isPermaLink="false">0x0funky/agent-sprite-forge#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
-    </item>
-    <item>
-      <title>[TypeScript] lusor-ai/lusor</title>
-      <link>https://github.com/lusor-ai/lusor</link>
-      <description>Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale. | 总星 3127 | +920 stars today</description>
-      <guid isPermaLink="false">lusor-ai/lusor#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser. | 总星 16205 | +2326 stars today</description>
+      <guid isPermaLink="false">0x0funky/agent-sprite-forge#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[TypeScript] cursor/plugins</title>
       <link>https://github.com/cursor/plugins</link>
-      <description>Cursor plugin specification and official plugins | 总星 33284 | +2574 stars today</description>
-      <guid isPermaLink="false">cursor/plugins#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>Cursor plugin specification and official plugins | 总星 34057 | +2574 stars today</description>
+      <guid isPermaLink="false">cursor/plugins#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
+    </item>
+    <item>
+      <title>[Python] BitterSecurity/Decepticon</title>
+      <link>https://github.com/BitterSecurity/Decepticon</link>
+      <description>Autonomous Hacking Agent for Red Team | 总星 33378 | +2508 stars today</description>
+      <guid isPermaLink="false">BitterSecurity/Decepticon#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[Jupyter Notebook] datawhalechina/llm-cookbook</title>
       <link>https://github.com/datawhalechina/llm-cookbook</link>
       <description>面向开发者的 LLM 入门教程，吴恩达大模型系列课程中文版 | 总星 25101 | 无今日增量数据</description>
-      <guid isPermaLink="false">datawhalechina/llm-cookbook#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <guid isPermaLink="false">datawhalechina/llm-cookbook#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[Python] vllm-project/vllm</title>
       <link>https://github.com/vllm-project/vllm</link>
-      <description>A high-throughput and memory-efficient inference and serving engine for LLMs | 总星 99946 | 无今日增量数据</description>
-      <guid isPermaLink="false">vllm-project/vllm#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>A high-throughput and memory-efficient inference and serving engine for LLMs | 总星 99984 | 无今日增量数据</description>
+      <guid isPermaLink="false">vllm-project/vllm#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[C++] sfumato-ai/seppia</title>
       <link>https://github.com/sfumato-ai/seppia</link>
       <description>Bare-metal C++20/CUDA LLM inference for Qwen4-35B-A3B, Qwen3.6-35B-A3B, NemoChonk-Nano-95B-A7B, Muse-Glimmer-1.5-30B &amp; Inkling-2-Mini — 718 tok/s live chat (906 tok/s code DFlash2, 787 tok/s Native MTP), 1M context + Vision on one 24 GiB GPU, zero Python | 总星 1343 | 无今日增量数据</description>
-      <guid isPermaLink="false">sfumato-ai/seppia#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <guid isPermaLink="false">sfumato-ai/seppia#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[Python] sgl-project/sglang</title>
       <link>https://github.com/sgl-project/sglang</link>
-      <description>SGLang is a high-performance serving framework for large language models and multimodal models. | 总星 40346 | 无今日增量数据</description>
-      <guid isPermaLink="false">sgl-project/sglang#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>SGLang is a high-performance serving framework for large language models and multimodal models. | 总星 40359 | 无今日增量数据</description>
+      <guid isPermaLink="false">sgl-project/sglang#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[TypeScript] garrytan/gstack</title>
       <link>https://github.com/garrytan/gstack</link>
-      <description>Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents. | 总星 146620 | 无今日增量数据</description>
-      <guid isPermaLink="false">garrytan/gstack#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents. | 总星 146724 | 无今日增量数据</description>
+      <guid isPermaLink="false">garrytan/gstack#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
       <title>[TypeScript] nexu-io/opentv</title>
       <link>https://github.com/nexu-io/opentv</link>
-      <description>🎬 Open-source Higgsfield &amp; LibTV alternative — 200+ viral short drama &amp; motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local &amp; 1/10-cost models. 🌍 Ship 1M-view &amp; $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 &amp; TikTok. | 总星 2944 | 无今日增量数据</description>
-      <guid isPermaLink="false">nexu-io/opentv#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <description>🎬 Open-source Higgsfield &amp; LibTV alternative — 200+ viral short drama &amp; motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local &amp; 1/10-cost models. 🌍 Ship 1M-view &amp; $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 &amp; TikTok. | 总星 2991 | 无今日增量数据</description>
+      <guid isPermaLink="false">nexu-io/opentv#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
-      <title>[Python] BitterSecurity/Decepticon</title>
-      <link>https://github.com/BitterSecurity/Decepticon</link>
-      <description>Autonomous Hacking Agent for Red Team | 总星 32470 | +2508 stars today</description>
-      <guid isPermaLink="false">BitterSecurity/Decepticon#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <title>[Go] BaaRai/ARTEX</title>
+      <link>https://github.com/BaaRai/ARTEX</link>
+      <description>ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0. | 总星 61200 | +1678 stars today</description>
+      <guid isPermaLink="false">BaaRai/ARTEX#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
     <item>
-      <title>[JavaScript] Leonxlnx/taste-skill</title>
-      <link>https://github.com/Leonxlnx/taste-skill</link>
-      <description>Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages | 总星 135633 | 无今日增量数据</description>
-      <guid isPermaLink="false">Leonxlnx/taste-skill#2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 07:15:07 GMT</pubDate>
+      <title>[Python] langgenius/dify</title>
+      <link>https://github.com/langgenius/dify</link>
+      <description>Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. | 总星 164061 | 无今日增量数据</description>
+      <guid isPermaLink="false">langgenius/dify#2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:26 GMT</pubDate>
     </item>
   </channel>
 </rss>
